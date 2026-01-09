@@ -5,7 +5,7 @@ Application settings and environment configuration.
 from functools import lru_cache
 from typing import List, Optional
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -48,7 +48,14 @@ class Settings(BaseSettings):
     # API Configuration
     api_host: str = Field(default="0.0.0.0", description="API host")
     api_port: int = Field(default=8000, description="API port")
-    cors_origins: List[str] = Field(default=["http://localhost:3000"], description="CORS origins")
+    cors_origins_str: str = Field(default="http://localhost:3000", description="CORS origins (comma-separated)", alias="CORS_ORIGINS")
+
+    @property
+    def cors_origins(self) -> List[str]:
+        """Parse CORS origins from string."""
+        if not self.cors_origins_str:
+            return ["http://localhost:3000"]
+        return [origin.strip() for origin in self.cors_origins_str.split(',') if origin.strip()]
 
     # Storage
     storage_type: str = Field(default="local", description="Storage type")

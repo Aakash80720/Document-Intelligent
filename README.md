@@ -155,11 +155,83 @@ data/
 5. Copy `.env.example` to `.env` and configure
 6. Run: `python -m ai_agent.main`
 
+## Quick Start Usage
+
+```python
+import asyncio
+from ai_agent.main import DocumentIntelligenceSystem
+
+async def main():
+    # Initialize the system
+    system = DocumentIntelligenceSystem()
+    
+    # Index documents
+    await system.index_documents(["./data/documents/sample.txt"])
+    
+    # Query the system
+    result = await system.query("What is in the document?")
+    print(result["response"])
+    
+    # Search without generating answer
+    results = await system.search("machine learning", top_k=5)
+    
+    # Analyze content
+    analysis = await system.analyze("Your content here...")
+
+asyncio.run(main())
+```
+
+## Using the RAG Pipeline Directly
+
+```python
+from ai_agent.rag import RAGPipeline, RAGPipelineConfig
+from ai_agent.core.enums import RetrievalStrategy
+
+# Configure the pipeline
+config = RAGPipelineConfig(
+    retrieval_strategy=RetrievalStrategy.SIMILARITY,
+    top_k=5,
+    use_reranking=True,
+)
+
+# Initialize and run
+pipeline = RAGPipeline(config)
+result = await pipeline.run("Your question here")
+print(result["response"])
+```
+
+## Using the Retrieval Agent
+
+```python
+from ai_agent.agents import RetrievalAgent, RetrievalAgentConfig
+
+# Create agent with custom config
+config = RetrievalAgentConfig(
+    use_query_transformation=True,
+    use_reranking=True,
+    generate_follow_ups=True,
+)
+agent = RetrievalAgent(config)
+
+# Execute query
+result = await agent.execute("What are the key insights?")
+print(result.response)
+print(result.metadata["follow_up_questions"])
+```
+
+## Using Multi-Agent Orchestration
+
+```python
+from ai_agent.orchestrator import MultiAgentOrchestrator
+
+orchestrator = MultiAgentOrchestrator()
+result = await orchestrator.execute("Complex query requiring multiple agents")
+print(result.response)
+```
+
 ## Future Integration
 
 - **FastAPI**: REST API endpoints ready in `api/` module
 - **React Frontend**: CORS configured for localhost:3000
 
-## License
 
-MIT

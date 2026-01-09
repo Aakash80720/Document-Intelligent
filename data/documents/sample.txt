@@ -1,0 +1,62 @@
+# Document Intelligence System
+
+## Overview
+Document Intelligence is an advanced multi-agent system designed for intelligent document processing and retrieval. The system uses state-of-the-art AI technologies to understand, analyze, and answer questions about documents.
+
+## Key Features
+- **Advanced RAG (Retrieval Augmented Generation)**: Uses sophisticated retrieval techniques to find relevant information
+- **Multi-Agent Architecture**: Coordinates multiple specialized agents for complex tasks
+- **LangGraph Integration**: Leverages LangGraph for workflow orchestration
+- **Vector Database**: Stores document embeddings for semantic search
+- **Query Transformation**: Expands queries for better retrieval results
+- **Document Reranking**: Re-scores retrieved documents for relevance
+
+## Supported Document Types
+The system supports various document formats including:
+- PDF files (.pdf)
+- Microsoft Word documents (.docx, .doc)
+- Plain text files (.txt)
+- Markdown files (.md)
+- HTML files (.html, .htm)
+- CSV files (.csv)
+
+## Architecture Components
+
+### Agents
+1. **Retrieval Agent**: Specializes in document retrieval and question answering
+2. **Analysis Agent**: Performs document analysis and insight extraction
+3. **Web Research Agent**: Conducts web research for additional context
+
+### RAG Pipeline
+The RAG pipeline consists of multiple stages:
+1. Document Loading
+2. Text Chunking
+3. Embedding Generation
+4. Vector Storage
+5. Retrieval
+6. Reranking
+7. Context Building
+8. Response Generation
+
+### Technologies Used
+- OpenAI GPT models for language understanding
+- ChromaDB for vector storage
+- LangChain for AI application development
+- LangGraph for workflow orchestration
+- Pydantic for data validation
+
+## Use Cases
+- Research and knowledge management
+- Document analysis and summarization
+- Question answering over large document collections
+- Content discovery and exploration
+- Academic research assistance
+
+## Getting Started
+To get started with the Document Intelligence system, follow these steps:
+1. Install the required dependencies
+2. Configure your OpenAI API key
+3. Index your documents
+4. Start querying the system
+
+The system is designed to be easy to use while providing powerful capabilities for document intelligence tasks.
